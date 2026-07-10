@@ -2,20 +2,20 @@
   <div class="min-h-screen bg-gray-50">
     <NavBar />
 
-    <section class="relative pt-28 pb-16 bg-gradient-to-b from-slate-50 to-white">
+    <section class="relative pt-28 pb-16 bg-gradient-to-b to-white from-slate-50">
       <div class="px-4 mx-auto max-w-3xl sm:px-6 lg:px-8">
-        <NuxtLink to="/blog" class="inline-flex items-center text-blue-600 hover:underline mb-6">
+        <NuxtLink to="/blog" class="inline-flex items-center mb-6 text-blue-600 hover:underline">
           ← Voltar para o Blog
         </NuxtLink>
 
         <article v-if="post" class="p-6 bg-white rounded-2xl shadow">
           <h1 class="mb-4 text-3xl font-bold text-gray-900">{{ post.title }}</h1>
-          <div class="flex items-center justify-between mb-6 text-sm text-gray-500">
+          <div class="flex justify-between items-center mb-6 text-sm text-gray-500">
             <span>{{ post.category || 'Geral' }}</span>
             <span>{{ formatDate(post.createdAt) }} • {{ readTime(post.content) }} min</span>
           </div>
-          <img v-if="post.cover" :src="post.cover" alt="Capa" class="w-full rounded-xl mb-6" />
-          <div class="prose max-w-none">
+          <img v-if="post.cover" :src="post.cover" alt="Capa" class="mb-6 w-full rounded-xl" />
+          <div class="max-w-none prose">
             <div v-html="rendered"></div>
           </div>
         </article>
@@ -34,7 +34,7 @@
 import { useRoute } from 'vue-router'
 import { ref, computed, onMounted } from 'vue'
 
-const API_BASE = 'http://127.0.0.1:8000/api'
+const API_BASE = 'https://blog.rentatec.com.br/api'
 const route = useRoute()
 
 const post = ref(null)
@@ -130,12 +130,32 @@ function mapPost(p) {
   }
 }
 
-const rendered = computed(() => mdToHtml(post.value?.content || ''))
+function renderContent(text) {
+  if (!text) return ''
+  if (/<[a-z][\s\S]*>/i.test(text)) return text
+  return mdToHtml(text)
+}
+
+const rendered = computed(() => renderContent(post.value?.content || ''))
+
+useHead(() => ({
+  title: post.value?.title ? `${post.value.title} | Rentatec` : 'Blog | Rentatec',
+}))
 </script>
 
 <style>
+.prose h1 { font-size: 1.875rem; font-weight: 700; margin: 1rem 0; }
 .prose h2 { font-size: 1.5rem; font-weight: 700; margin: 1rem 0; }
 .prose h3 { font-size: 1.25rem; font-weight: 600; margin: 0.75rem 0; }
+.prose h4 { font-size: 1.125rem; font-weight: 600; margin: 0.75rem 0; }
 .prose p { color: #374151; margin-bottom: 1rem; }
+.prose ul, .prose ol { margin: 0 0 1rem 1.25rem; color: #374151; }
+.prose blockquote { border-left: 4px solid #d1d5db; padding-left: 1rem; color: #4b5563; margin-bottom: 1rem; }
+.prose a { color: #2563eb; text-decoration: underline; }
 .prose code { background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 0.25rem; }
+.prose pre { background: #f3f4f6; border-radius: 0.5rem; margin-bottom: 1rem; padding: 0.75rem 1rem; overflow-x: auto; }
+.prose img { border-radius: 0.75rem; margin-bottom: 1rem; max-width: 100%; }
+.prose table { border-collapse: collapse; margin-bottom: 1rem; width: 100%; }
+.prose th, .prose td { border: 1px solid #d1d5db; padding: 0.5rem; }
+.prose th { background: #f9fafb; font-weight: 600; }
 </style> 
