@@ -26,6 +26,15 @@ export default defineNuxtConfig({
           content: 'Soluções de integrações personalizadas para seu negócio'
         }
       ],
+      script: [
+        {
+          async: true,
+          src: 'https://www.googletagmanager.com/gtag/js?id=AW-10810635907'
+        },
+        {
+          children: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-10810635907');"
+        }
+      ],
       link: [
         {
           rel: 'icon',
