@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const gtmId = process.env.NUXT_PUBLIC_GTM_ID || 'GTM-W4KPND7'
+const gtagAdsId = process.env.NUXT_PUBLIC_GTAG_ADS_ID || 'AW-10810635907'
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
@@ -12,24 +13,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Rentatec',
-      script: [
-        {
-          innerHTML: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`,
-          tagPosition: 'head',
-          tagPriority: -14,
-        },
-      ],
-      noscript: [
-        {
-          innerHTML:
-            `<iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
-          tagPosition: 'bodyOpen',
-        },
-      ],
+      script: [],
+      noscript: [],
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -54,6 +39,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   },
   build: {
     transpile: ['@heroicons/vue'],
+  },
+  runtimeConfig: {
+    public: {
+      gtmId,
+      gtagAdsId,
+    },
   },
   nitro: {
     prerender: {

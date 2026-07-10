@@ -5,7 +5,28 @@
 </template>
 
 <script setup>
+import { injectGoogleAdsTag } from '~/utils/google-ads'
+import { injectGtm } from '~/utils/gtm'
+
 const route = useRoute()
+const config = useRuntimeConfig()
+const gtagAdsId = config.public.gtagAdsId
+const gtmId = config.public.gtmId
+
+useHead({
+  script: [
+    {
+      key: 'gtag-ads-loader',
+      src: `https://www.googletagmanager.com/gtag/js?id=${gtagAdsId}`,
+      async: true,
+    },
+  ],
+})
+
+onMounted(() => {
+  injectGoogleAdsTag(gtagAdsId)
+  injectGtm(gtmId)
+})
 
 const pageTitles = {
   '/': 'Rentatec | Sistemas, Integrações e Automações',
