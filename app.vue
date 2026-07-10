@@ -5,27 +5,15 @@
 </template>
 
 <script setup>
+import { GTAG_ADS_ID, GTM_ID } from '~/constants/analytics'
 import { injectGoogleAdsTag } from '~/utils/google-ads'
 import { injectGtm } from '~/utils/gtm'
 
 const route = useRoute()
-const config = useRuntimeConfig()
-const gtagAdsId = config.public.gtagAdsId
-const gtmId = config.public.gtmId
-
-useHead({
-  script: [
-    {
-      key: 'gtag-ads-loader',
-      src: `https://www.googletagmanager.com/gtag/js?id=${gtagAdsId}`,
-      async: true,
-    },
-  ],
-})
 
 onMounted(() => {
-  injectGoogleAdsTag(gtagAdsId)
-  injectGtm(gtmId)
+  injectGoogleAdsTag(GTAG_ADS_ID)
+  injectGtm(GTM_ID)
 })
 
 const pageTitles = {

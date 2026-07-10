@@ -1,6 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-const gtmId = process.env.NUXT_PUBLIC_GTM_ID || 'GTM-W4KPND7'
-const gtagAdsId = process.env.NUXT_PUBLIC_GTAG_ADS_ID || 'AW-10810635907'
+import { GTAG_ADS_ID, GTM_ID } from './constants/analytics.js'
+
+const gtmId = process.env.NUXT_PUBLIC_GTM_ID || GTM_ID
+const gtagAdsId = process.env.NUXT_PUBLIC_GTAG_ADS_ID || GTAG_ADS_ID
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
@@ -13,7 +15,26 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Rentatec',
-      script: [],
+      script: [
+        {
+          key: 'gtag-ads-loader',
+          src: `https://www.googletagmanager.com/gtag/js?id=${gtagAdsId}`,
+          async: true,
+          tagPosition: 'head',
+        },
+        {
+          key: 'gtag-ads-init',
+          type: 'text/javascript',
+          tagPosition: 'head',
+          innerHTML: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', '${gtagAdsId}');
+          `,
+        },
+      ],
       noscript: [],
       meta: [
         { charset: 'utf-8' },
