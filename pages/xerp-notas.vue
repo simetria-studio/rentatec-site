@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen overflow-x-hidden bg-white text-slate-950">
+  <div class="xerp-notas-page min-h-screen overflow-x-hidden bg-white text-slate-950">
     <NavBar />
 
     <main>
@@ -498,3 +498,142 @@ export default {
   }
 }
 </script>
+
+<style>
+.xerp-notas-page main > section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.xerp-notas-page main > section:first-child {
+  background: #f3f7fc;
+  padding-top: 8rem;
+}
+
+.xerp-notas-page main > section:first-child > div {
+  display: block;
+}
+
+.xerp-notas-page main > section:first-child h1 {
+  max-width: 980px;
+  font-size: clamp(3rem, 6vw, 4.65rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: #101b2d;
+}
+
+.xerp-notas-page main > section:first-child h1::before {
+  content: 'X-ERP NOTAS';
+  display: block;
+  margin-bottom: 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: #086ce5;
+}
+
+.xerp-notas-page main > section:first-child .relative {
+  margin-top: 4rem;
+  margin-right: 0;
+}
+
+.xerp-notas-page main > section:first-child .relative > div {
+  border-radius: 0.875rem;
+  border-color: #dbe3ee;
+  background: #07172f;
+}
+
+.xerp-notas-page main h2 {
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: #101b2d;
+}
+
+.xerp-notas-page main h3 {
+  font-weight: 600;
+  color: #101b2d;
+}
+
+.xerp-notas-page main p[class*='uppercase'],
+.xerp-notas-page main dt[class*='uppercase'] {
+  color: #086ce5;
+}
+
+.xerp-notas-page main article,
+.xerp-notas-page main form,
+.xerp-notas-page main img[class*='rounded'] {
+  border-color: #dbe3ee;
+}
+
+.xerp-notas-page main article {
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.xerp-notas-page main a[href='#contact'],
+.xerp-notas-page main button[type='submit'] {
+  border-radius: 0.5rem;
+  background: #086ce5;
+  font-weight: 700;
+}
+
+.xerp-notas-page main a[href='#contact']:hover,
+.xerp-notas-page main button[type='submit']:hover {
+  background: #075cc0;
+}
+
+.xerp-notas-page main > section:nth-child(2),
+.xerp-notas-page main > section:nth-child(6) {
+  background: #f3f7fc;
+}
+
+.xerp-notas-page main > section:nth-child(4) {
+  background: #07172f;
+}
+
+.xerp-notas-page main > section:nth-child(4) h2,
+.xerp-notas-page main > section:nth-child(4) h3 {
+  color: #ffffff;
+}
+
+.xerp-notas-page main > section:nth-child(4) p[class*='uppercase'] {
+  color: #93c5fd;
+}
+
+.xerp-notas-page main > section:last-child {
+  background: #edf4fc;
+}
+
+.xerp-notas-page main > section:last-child > div > div:last-child {
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.xerp-notas-page input:focus,
+.xerp-notas-page textarea:focus {
+  border-color: #086ce5;
+  --tw-ring-color: #dbeafe;
+}
+
+@media (max-width: 767px) {
+  .xerp-notas-page main > section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .xerp-notas-page main > section:first-child {
+    padding-top: 7.5rem;
+  }
+
+  .xerp-notas-page main > section:first-child h1 {
+    font-size: 3rem;
+  }
+
+  .xerp-notas-page main > section:first-child .relative {
+    margin-top: 3rem;
+  }
+}
+</style>

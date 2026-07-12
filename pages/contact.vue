@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white">
+  <div class="contact-page min-h-screen bg-white">
     <NavBar />
 
     <main>
@@ -256,3 +256,92 @@ const submitLeadForm = async () => {
   }
 }
 </script>
+
+<style>
+.contact-page main > section {
+  background: #f3f7fc;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+}
+
+.contact-page main > section > div:first-child {
+  display: none;
+}
+
+.contact-page h1 {
+  font-size: clamp(3rem, 5.5vw, 4.65rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: #101b2d;
+}
+
+.contact-page h2 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #101b2d;
+}
+
+.contact-page main p[class*='uppercase'] {
+  color: #086ce5;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.contact-page main section > div.grid > div:first-child > div.grid > div {
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border-color: #dbe3ee;
+}
+
+.contact-page main section > div.grid > div:first-child > div:last-child {
+  border-radius: 0.875rem;
+  background: #07172f;
+}
+
+.contact-page main section > div.grid > div:first-child > div:last-child p[class*='uppercase'] {
+  color: #93c5fd;
+}
+
+.contact-page form {
+  border-radius: 1rem;
+  border-color: #dbe3ee;
+  box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.28);
+}
+
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
+  border-color: #cbd5e1;
+  border-radius: 0.5rem;
+}
+
+.contact-page input:focus,
+.contact-page select:focus,
+.contact-page textarea:focus {
+  border-color: #086ce5;
+  --tw-ring-color: #dbeafe;
+}
+
+.contact-page button[type='submit'] {
+  border-radius: 0.5rem;
+  background: #086ce5;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.contact-page button[type='submit']:hover {
+  background: #075cc0;
+}
+
+@media (max-width: 767px) {
+  .contact-page main > section {
+    padding-top: 7.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .contact-page h1 {
+    font-size: 3rem;
+  }
+}
+</style>

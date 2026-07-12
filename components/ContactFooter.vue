@@ -122,9 +122,7 @@
                   <option value="erp">X-ERP</option>
                   <option value="software">Software Personalizado</option>
                   <option value="integration">Integração</option>
-                  <option value="pipefy">Pipefy</option>
                   <option value="mobile">Desenvolvimento Mobile</option>
-                  <option value="beequest">Beequest</option>
                   <option value="other">Outro</option>
                 </select>
               </div>
