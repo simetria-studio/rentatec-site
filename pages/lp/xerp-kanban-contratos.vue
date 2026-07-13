@@ -1,10 +1,18 @@
 <template>
   <main class="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900">
-    <section class="relative bg-slate-950 pt-10 text-white md:pt-14">
-      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(14,165,233,0.18),transparent_38%),radial-gradient(circle_at_85%_18%,rgba(34,211,238,0.22),transparent_28%)]"></div>
-      <div class="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 sm:px-6 md:pb-20 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:px-8">
+    <section class="relative bg-[#17130b] text-white">
+      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(245,158,11,0.22),transparent_38%),radial-gradient(circle_at_85%_18%,rgba(251,191,36,0.18),transparent_28%)]"></div>
+      <header class="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
+        <img class="h-8 w-auto" src="/assets/images/logo-white.png" alt="Rentatec" />
+        <a href="#contato" @click.prevent="scrollToSection('contato')" class="hidden rounded-full border border-white/20 px-5 py-2.5 text-sm font-black text-white transition hover:border-amber-300 hover:text-amber-200 sm:inline-flex">Organizar contratos</a>
+      </header>
+
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:px-8">
         <div>
-          <img class="mb-10 h-9 w-auto" src="/assets/images/logo-white.png" alt="Rentatec" />
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-amber-200">
+            <span class="h-2 w-2 rounded-full bg-amber-300"></span>
+            X-ERP Kanban para Jurídico e Comercial
+          </div>
           <h1 class="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-white md:text-6xl">
             Contratos claros, aprovações sob controle e menos cobrança manual
           </h1>
@@ -16,18 +24,22 @@
             <a
               href="#contato"
               @click.prevent="scrollToSection('contato')"
-              class="inline-flex items-center justify-center rounded-lg bg-cyan-400 px-7 py-4 text-base font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:bg-cyan-300"
+              class="inline-flex items-center justify-center rounded-lg bg-amber-400 px-7 py-4 text-base font-bold text-slate-950 shadow-lg shadow-amber-950/30 transition hover:-translate-y-0.5 hover:bg-amber-300"
             >
-              Solicitar demonstração
+              Quero organizar meus contratos
             </a>
             <a
               href="#processo"
               @click.prevent="scrollToSection('processo')"
-              class="inline-flex items-center justify-center rounded-lg border border-white/20 px-7 py-4 text-base font-bold text-white transition hover:border-cyan-300 hover:text-cyan-200"
+              class="inline-flex items-center justify-center rounded-lg border border-white/20 px-7 py-4 text-base font-bold text-white transition hover:border-amber-300 hover:text-amber-200"
             >
               Ver como funciona
             </a>
           </div>
+
+          <p class="mt-3 text-sm font-semibold text-slate-400">
+            Cadastro rápido e sem compromisso. Nossa equipe entra em contato para entender seu cenário.
+          </p>
 
           <dl class="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6">
             <div v-for="metric in heroMetrics" :key="metric.label">
@@ -38,11 +50,11 @@
         </div>
 
         <div class="relative">
-          <div class="rounded-xl border border-white/12 bg-white p-3 shadow-2xl shadow-cyan-950/40">
-            <div class="rounded-lg border border-slate-200 bg-slate-50">
+          <div class="rounded-[1.75rem] border border-white/12 bg-white p-3 shadow-2xl shadow-amber-950/40">
+            <div class="overflow-hidden rounded-[1.35rem] border border-slate-200 bg-slate-50">
               <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                 <div>
-                  <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-700">X-ERP Kanban</p>
+                  <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">X-ERP Kanban</p>
                   <p class="mt-1 text-sm font-bold text-slate-950">Gestão de contratos</p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -73,19 +85,19 @@
               </div>
             </div>
           </div>
-          <div class="absolute -bottom-6 left-8 right-8 hidden rounded-lg border border-cyan-100 bg-white px-5 py-4 shadow-xl shadow-cyan-950/10 md:block">
+          <div class="absolute -bottom-6 left-8 right-8 hidden rounded-lg border border-amber-100 bg-white px-5 py-4 shadow-xl shadow-amber-950/10 md:block">
             <div class="flex items-center justify-between gap-4">
               <p class="text-sm font-bold text-slate-950">Automação ativa: enviar para assinatura quando Jurídico e Comercial aprovarem</p>
-              <span class="shrink-0 rounded-md bg-cyan-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-cyan-700">Menos follow-up</span>
+              <span class="shrink-0 rounded-md bg-amber-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-amber-700">Menos follow-up</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="border-b border-slate-200 bg-white py-12">
+    <section class="bg-slate-50 py-12 md:py-16">
       <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div v-for="pain in pains" :key="pain.title" class="border-l-2 border-cyan-400 pl-5">
+        <div v-for="pain in pains" :key="pain.title" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
           <h2 class="text-base font-black text-slate-950">{{ pain.title }}</h2>
           <p class="mt-2 text-sm leading-6 text-slate-600">{{ pain.description }}</p>
         </div>
@@ -96,7 +108,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           <div>
-            <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">Como funciona</p>
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-amber-700">Como funciona</p>
             <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
               Do contrato parado na caixa de entrada para um fluxo com dono, prazo e histórico
             </h2>
@@ -107,7 +119,7 @@
 
           <div class="grid gap-4 md:grid-cols-3">
             <div v-for="step in workflowSteps" :key="step.title" class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-              <span class="text-sm font-black text-cyan-700">{{ step.number }}</span>
+              <span class="text-sm font-black text-amber-700">{{ step.number }}</span>
               <h3 class="mt-4 text-xl font-black text-slate-950">{{ step.title }}</h3>
               <p class="mt-3 text-sm leading-6 text-slate-600">{{ step.description }}</p>
             </div>
@@ -119,7 +131,7 @@
     <section class="border-y border-slate-200 bg-white py-16 md:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-          <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">Exemplos de fluxo</p>
+          <p class="text-sm font-black uppercase tracking-[0.22em] text-amber-700">Exemplos de fluxo</p>
           <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
             Fluxos contratuais desenhados etapa por etapa
           </h2>
@@ -135,10 +147,10 @@
               :key="flow.title"
               type="button"
               class="block w-full border-b border-slate-200 px-6 py-5 text-left transition last:border-b-0"
-              :class="activeFlowIndex === index ? 'bg-cyan-600 text-white' : 'bg-white text-slate-700 hover:bg-cyan-50 hover:text-slate-950'"
+              :class="activeFlowIndex === index ? 'bg-amber-600 text-white' : 'bg-white text-slate-700 hover:bg-amber-50 hover:text-slate-950'"
               @click="activeFlowIndex = index"
             >
-              <span class="block text-sm font-black uppercase tracking-wide" :class="activeFlowIndex === index ? 'text-cyan-100' : 'text-cyan-700'">
+              <span class="block text-sm font-black uppercase tracking-wide" :class="activeFlowIndex === index ? 'text-amber-100' : 'text-amber-700'">
                 {{ flow.area }}
               </span>
               <span class="mt-2 block text-lg font-black">{{ flow.tab }}</span>
@@ -148,7 +160,7 @@
           <div class="rounded-lg border border-slate-200 bg-slate-50 p-5 shadow-sm md:p-8">
             <div class="grid gap-8 xl:grid-cols-[0.72fr_1.28fr]">
               <div>
-                <p class="text-sm font-black uppercase tracking-[0.18em] text-cyan-700">{{ activeFlow.area }}</p>
+                <p class="text-sm font-black uppercase tracking-[0.18em] text-amber-700">{{ activeFlow.area }}</p>
                 <h3 class="mt-3 text-3xl font-black leading-tight text-slate-950 md:text-4xl">
                   {{ activeFlow.title }}
                 </h3>
@@ -167,7 +179,7 @@
                 </div>
                 <div class="divide-y divide-slate-100">
                   <div v-for="step in activeFlow.steps" :key="step.stage" class="grid grid-cols-[180px_1fr] gap-4 px-4 py-4">
-                    <span class="self-start rounded-md bg-cyan-100 px-3 py-2 text-sm font-black leading-5 text-cyan-800">
+                    <span class="self-start rounded-md bg-amber-100 px-3 py-2 text-sm font-black leading-5 text-amber-800">
                       {{ step.stage }}
                     </span>
                     <p class="text-base font-bold leading-7 text-slate-700">{{ step.description }}</p>
@@ -180,7 +192,7 @@
 
         <div class="mt-8 grid gap-4 md:grid-cols-3">
           <div v-for="detail in activeFlow.details" :key="detail.label" class="rounded-lg border border-slate-200 bg-white p-5">
-            <p class="text-sm font-black uppercase tracking-wide text-cyan-700">{{ detail.label }}</p>
+            <p class="text-sm font-black uppercase tracking-wide text-amber-700">{{ detail.label }}</p>
             <p class="mt-2 text-sm font-semibold leading-6 text-slate-600">{{ detail.value }}</p>
           </div>
         </div>
@@ -190,7 +202,7 @@
     <section id="casos" class="bg-white py-16 md:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">Casos de uso</p>
+          <p class="text-sm font-black uppercase tracking-[0.22em] text-amber-700">Casos de uso</p>
           <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
             Organize contratos sem espalhar controle em planilhas, e-mails e mensagens
           </h2>
@@ -198,7 +210,7 @@
 
         <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           <article v-for="useCase in useCases" :key="useCase.title" class="border-t border-slate-200 pt-5">
-            <p class="text-sm font-black text-cyan-700">{{ useCase.area }}</p>
+            <p class="text-sm font-black text-amber-700">{{ useCase.area }}</p>
             <h3 class="mt-2 text-xl font-black text-slate-950">{{ useCase.title }}</h3>
             <p class="mt-3 text-sm leading-6 text-slate-600">{{ useCase.description }}</p>
           </article>
@@ -209,7 +221,7 @@
     <section class="bg-slate-950 py-16 text-white md:py-24">
       <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8">
         <div>
-          <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan-300">Indicadores</p>
+          <p class="text-sm font-black uppercase tracking-[0.22em] text-amber-300">Indicadores</p>
           <h2 class="mt-4 text-3xl font-black tracking-tight text-white md:text-5xl">
             Gestão visual com dados que nascem da execução
           </h2>
@@ -230,7 +242,7 @@
     <section id="contato" class="bg-white py-16 md:py-24">
       <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <div>
-          <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">Próximo passo</p>
+          <p class="text-sm font-black uppercase tracking-[0.22em] text-amber-700">Próximo passo</p>
           <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
             Veja o X-ERP Kanban aplicado ao ciclo de contratos da sua empresa
           </h2>
@@ -239,38 +251,43 @@
           </p>
           <div class="mt-8 space-y-4">
             <div v-for="item in contactHighlights" :key="item" class="flex gap-3">
-              <span class="mt-1 h-5 w-5 rounded bg-cyan-100 text-center text-sm font-black leading-5 text-cyan-700">✓</span>
+              <span class="mt-1 h-5 w-5 rounded bg-amber-100 text-center text-sm font-black leading-5 text-amber-700">✓</span>
               <p class="text-base font-semibold leading-7 text-slate-700">{{ item }}</p>
             </div>
           </div>
         </div>
 
-        <form class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm md:p-8" @submit.prevent="submitLeadForm">
+        <form class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/70 md:p-8" @submit.prevent="submitLeadForm">
+          <div class="mb-6">
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-amber-700">Fale com um especialista</p>
+            <h3 class="mt-2 text-2xl font-black text-slate-950">Receba uma demonstração para seus contratos</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Preencha seus dados e mostraremos como organizar seu fluxo jurídico e comercial de ponta a ponta.</p>
+          </div>
           <div class="grid gap-4 md:grid-cols-2">
             <div>
               <label for="lead-name" class="mb-1.5 block text-sm font-bold text-slate-700">Nome completo *</label>
-              <input id="lead-name" v-model="leadForm.name" type="text" required class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="Seu nome" />
+              <input id="lead-name" v-model="leadForm.name" type="text" required class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" placeholder="Seu nome" />
             </div>
             <div>
               <label for="lead-email" class="mb-1.5 block text-sm font-bold text-slate-700">E-mail *</label>
-              <input id="lead-email" v-model="leadForm.email" type="email" required class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="seu@email.com" />
+              <input id="lead-email" v-model="leadForm.email" type="email" required class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" placeholder="seu@email.com" />
             </div>
           </div>
 
           <div class="mt-4 grid gap-4 md:grid-cols-2">
             <div>
-              <label for="lead-phone" class="mb-1.5 block text-sm font-bold text-slate-700">Telefone / WhatsApp</label>
-              <input id="lead-phone" v-model="leadForm.phone" type="tel" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="(00) 00000-0000" />
+              <label for="lead-phone" class="mb-1.5 block text-sm font-bold text-slate-700">Telefone / WhatsApp <span class="font-normal text-slate-400">(opcional)</span></label>
+              <input id="lead-phone" v-model="leadForm.phone" type="tel" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" placeholder="(00) 00000-0000" />
             </div>
             <div>
-              <label for="lead-company" class="mb-1.5 block text-sm font-bold text-slate-700">Empresa</label>
-              <input id="lead-company" v-model="leadForm.company_name" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="Nome da empresa" />
+              <label for="lead-company" class="mb-1.5 block text-sm font-bold text-slate-700">Empresa <span class="font-normal text-slate-400">(opcional)</span></label>
+              <input id="lead-company" v-model="leadForm.company_name" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" placeholder="Nome da empresa" />
             </div>
           </div>
 
           <div class="mt-4">
-            <label for="lead-notes" class="mb-1.5 block text-sm font-bold text-slate-700">Qual fluxo de contratos você quer organizar?</label>
-            <textarea id="lead-notes" v-model="leadForm.notes" rows="4" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="Ex.: elaboração, revisão jurídica, aprovação comercial, assinatura, renovação, aditivos..."></textarea>
+            <label for="lead-notes" class="mb-1.5 block text-sm font-bold text-slate-700">Qual fluxo de contratos você quer organizar? <span class="font-normal text-slate-400">(opcional)</span></label>
+            <textarea id="lead-notes" v-model="leadForm.notes" rows="3" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" placeholder="Ex.: elaboração, revisão jurídica, aprovação comercial, assinatura, renovação, aditivos..."></textarea>
           </div>
 
           <div
@@ -281,16 +298,20 @@
             {{ leadMessage }}
           </div>
 
-          <button type="submit" :disabled="isSubmitting" class="mt-5 w-full rounded-lg bg-slate-950 px-6 py-4 text-base font-black text-white transition hover:-translate-y-0.5 hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-60">
-            {{ isSubmitting ? 'Enviando...' : 'Quero agendar minha demonstração' }}
+          <button type="submit" :disabled="isSubmitting" class="mt-5 w-full rounded-lg bg-slate-950 px-6 py-4 text-base font-black text-white transition hover:-translate-y-0.5 hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60">
+            {{ isSubmitting ? 'Enviando...' : 'Quero receber uma demonstração' }}
           </button>
 
           <p class="mt-4 text-center text-xs leading-5 text-slate-500">
-            Sem compromisso. A Rentatec usa seus dados apenas para retornar o contato comercial solicitado.
+            Sem compromisso e sem spam. Seus dados serão usados somente para este contato.
           </p>
         </form>
       </div>
     </section>
+
+    <div class="fixed inset-x-4 bottom-4 z-50 sm:hidden">
+      <a href="#contato" @click.prevent="scrollToSection('contato')" class="flex items-center justify-center rounded-2xl bg-amber-400 px-5 py-4 text-sm font-black text-slate-950 shadow-2xl">Organizar contratos</a>
+    </div>
   </main>
 </template>
 
@@ -326,7 +347,7 @@ const kanbanColumns = [
   {
     title: 'Solicitação',
     cards: [
-      { tag: 'Novo', tagClass: 'bg-cyan-50 text-cyan-700', sla: '2h', title: 'Contrato cliente enterprise', owner: 'Comercial -> Jurídico', progress: '28%', progressClass: 'bg-cyan-500' },
+      { tag: 'Novo', tagClass: 'bg-amber-50 text-amber-700', sla: '2h', title: 'Contrato cliente enterprise', owner: 'Comercial -> Jurídico', progress: '28%', progressClass: 'bg-amber-500' },
       { tag: 'Prioridade', tagClass: 'bg-amber-50 text-amber-700', sla: 'Hoje', title: 'Aditivo de escopo', owner: 'CS -> Jurídico', progress: '42%', progressClass: 'bg-amber-500' }
     ]
   },

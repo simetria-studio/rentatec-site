@@ -1,10 +1,18 @@
 <template>
   <main class="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900">
-    <section class="relative bg-slate-950 pt-10 text-white md:pt-14">
+    <section class="relative bg-slate-950 text-white">
       <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(14,165,233,0.18),transparent_38%),radial-gradient(circle_at_85%_18%,rgba(34,211,238,0.22),transparent_28%)]"></div>
-      <div class="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 sm:px-6 md:pb-20 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:px-8">
+      <header class="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
+        <img class="h-8 w-auto" src="/assets/images/logo-white.png" alt="Rentatec" />
+        <a href="#contato" @click.prevent="scrollToSection('contato')" class="hidden rounded-full border border-white/20 px-5 py-2.5 text-sm font-black text-white transition hover:border-cyan-300 hover:text-cyan-200 sm:inline-flex">Quero uma demonstração</a>
+      </header>
+
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-8 sm:px-6 md:pb-24 md:pt-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:px-8">
         <div>
-          <img class="mb-10 h-9 w-auto" src="/assets/images/logo-white.png" alt="Rentatec" />
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-cyan-200">
+            <span class="h-2 w-2 rounded-full bg-cyan-300"></span>
+            Gestão visual para qualquer processo
+          </div>
           <h1 class="max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-white md:text-6xl">
             Processos claros, prazos sob controle e equipes alinhadas
           </h1>
@@ -18,7 +26,7 @@
               @click.prevent="scrollToSection('contato')"
               class="inline-flex items-center justify-center rounded-lg bg-cyan-400 px-7 py-4 text-base font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:bg-cyan-300"
             >
-              Solicitar demonstração
+              Quero ver no meu processo
             </a>
             <a
               href="#processo"
@@ -29,6 +37,10 @@
             </a>
           </div>
 
+          <p class="mt-3 text-sm font-semibold text-slate-400">
+            Cadastro rápido e sem compromisso. Nossa equipe entra em contato para entender seu cenário.
+          </p>
+
           <dl class="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6">
             <div v-for="metric in heroMetrics" :key="metric.label">
               <dt class="text-2xl font-black text-white">{{ metric.value }}</dt>
@@ -38,8 +50,8 @@
         </div>
 
         <div class="relative">
-          <div class="rounded-xl border border-white/12 bg-white p-3 shadow-2xl shadow-cyan-950/40">
-            <div class="rounded-lg border border-slate-200 bg-slate-50">
+          <div class="rounded-[1.75rem] border border-white/12 bg-white p-3 shadow-2xl shadow-cyan-950/40">
+            <div class="overflow-hidden rounded-[1.35rem] border border-slate-200 bg-slate-50">
               <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                 <div>
                   <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-700">X-ERP Kanban</p>
@@ -83,9 +95,9 @@
       </div>
     </section>
 
-    <section class="border-b border-slate-200 bg-white py-12">
+    <section class="bg-slate-50 py-12 md:py-16">
       <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div v-for="pain in pains" :key="pain.title" class="border-l-2 border-cyan-400 pl-5">
+        <div v-for="pain in pains" :key="pain.title" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
           <h2 class="text-base font-black text-slate-950">{{ pain.title }}</h2>
           <p class="mt-2 text-sm leading-6 text-slate-600">{{ pain.description }}</p>
         </div>
@@ -174,7 +186,12 @@
           </div>
         </div>
 
-        <form class="rounded-lg border border-slate-200 bg-slate-50 p-6 shadow-sm md:p-8" @submit.prevent="submitLeadForm">
+        <form class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/70 md:p-8" @submit.prevent="submitLeadForm">
+          <div class="mb-6">
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-cyan-700">Fale com um especialista</p>
+            <h3 class="mt-2 text-2xl font-black text-slate-950">Receba uma demonstração personalizada</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Preencha seus dados e mostraremos o X-ERP Kanban aplicado ao processo que você quer organizar.</p>
+          </div>
           <div class="grid gap-4 md:grid-cols-2">
             <div>
               <label for="lead-name" class="mb-1.5 block text-sm font-bold text-slate-700">Nome completo *</label>
@@ -188,18 +205,18 @@
 
           <div class="mt-4 grid gap-4 md:grid-cols-2">
             <div>
-              <label for="lead-phone" class="mb-1.5 block text-sm font-bold text-slate-700">Telefone / WhatsApp</label>
+              <label for="lead-phone" class="mb-1.5 block text-sm font-bold text-slate-700">Telefone / WhatsApp <span class="font-normal text-slate-400">(opcional)</span></label>
               <input id="lead-phone" v-model="leadForm.phone" type="tel" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="(00) 00000-0000" />
             </div>
             <div>
-              <label for="lead-company" class="mb-1.5 block text-sm font-bold text-slate-700">Empresa</label>
+              <label for="lead-company" class="mb-1.5 block text-sm font-bold text-slate-700">Empresa <span class="font-normal text-slate-400">(opcional)</span></label>
               <input id="lead-company" v-model="leadForm.company_name" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="Nome da empresa" />
             </div>
           </div>
 
           <div class="mt-4">
-            <label for="lead-notes" class="mb-1.5 block text-sm font-bold text-slate-700">Qual processo você quer organizar?</label>
-            <textarea id="lead-notes" v-model="leadForm.notes" rows="4" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="Ex.: contratos, compras, tarefas internas, aprovações financeiras..."></textarea>
+            <label for="lead-notes" class="mb-1.5 block text-sm font-bold text-slate-700">Qual processo você quer organizar? <span class="font-normal text-slate-400">(opcional)</span></label>
+            <textarea id="lead-notes" v-model="leadForm.notes" rows="3" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" placeholder="Ex.: contratos, compras, tarefas internas, aprovações financeiras..."></textarea>
           </div>
 
           <div
@@ -211,15 +228,19 @@
           </div>
 
           <button type="submit" :disabled="isSubmitting" class="mt-5 w-full rounded-lg bg-slate-950 px-6 py-4 text-base font-black text-white transition hover:-translate-y-0.5 hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-60">
-            {{ isSubmitting ? 'Enviando...' : 'Quero agendar minha demonstração' }}
+            {{ isSubmitting ? 'Enviando...' : 'Quero receber uma demonstração' }}
           </button>
 
           <p class="mt-4 text-center text-xs leading-5 text-slate-500">
-            Sem compromisso. A Rentatec usa seus dados apenas para retornar o contato comercial solicitado.
+            Sem compromisso e sem spam. Seus dados serão usados somente para este contato.
           </p>
         </form>
       </div>
     </section>
+
+    <div class="fixed inset-x-4 bottom-4 z-50 sm:hidden">
+      <a href="#contato" @click.prevent="scrollToSection('contato')" class="flex items-center justify-center rounded-2xl bg-cyan-400 px-5 py-4 text-sm font-black text-slate-950 shadow-2xl">Quero uma demonstração</a>
+    </div>
   </main>
 </template>
 
