@@ -20,12 +20,13 @@
   - Relatórios (https://rentatec.com.br/x-erp/relatorios): totalizadores, comparativos por área e auditoria operacional.
   - Vendas (https://rentatec.com.br/x-erp/vendas): promoções, fidelidade, campanhas e painel gerencial de vendas.
 
-### X-ERP Kanban — Processos, Aprovações e SLA
+### X-ERP Kanban — Processos, Databases, Automações com IA e SLA
 - URL: https://rentatec.com.br/xerp-kanban
-- Função: Transforma demandas informais em fluxos rastreáveis com dono, etapas, alçadas de aprovação e controle de SLA.
-- Dados estruturados: formulários de entrada, prazos por etapa, alertas automáticos de atraso, lead time, carga por responsável e trilha completa de auditoria.
-- Aplicações comuns: contratos (jurídico/comercial), admissões e rotinas de RH, requisições de compras, prestação de contas financeira e atendimento interno.
-- Contratação: funciona integrado ao X-ERP ou conectado a outros sistemas da empresa.
+- Função: Plataforma no-code para gestão de fluxos com etapas obrigatórias, Databases relacionais, automações, análise por IA, geração de documentos e controle de SLA.
+- Recursos principais: Kanbans e Ambientes com níveis de permissão organizacional, Databases com Campos Customizados, Dashboards, Relatórios e Galeria de Modelos prontos.
+- Motor de automações: 7 gatilhos (cartão criado, cartão movido, campo alterado, comentário adicionado, anexo adicionado/removido, responsável atribuído e data atingida), condicionais de negócio e 9 ações (mover cartão, atualizar campo, calcular campo, atribuir responsável, comentar, enviar e-mail com template, gerar documento por template, análise de IA e consulta AJAX para APIs/ERPs).
+- Aplicações comuns: contratos (jurídico/comercial), admissões e onboarding (RH), requisições e alçadas de compras, prestação de contas financeira e renovações/vencimentos.
+- Contratação: funciona integrado ao X-ERP (ou conectado a APIs/ERPs externos via Consulta AJAX), com proposta sob consulta.
 
 ### X-ERP Notas — Captura, Auditoria e Automação Fiscal com IA
 - URL: https://rentatec.com.br/xerp-notas
