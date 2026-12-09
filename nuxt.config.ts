@@ -14,6 +14,9 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'pt-BR',
+      },
       title: 'Rentatec',
       script: [
         {
@@ -65,6 +68,7 @@ export default defineNuxtConfig({
     public: {
       gtmId,
       gtagAdsId,
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://rentatec.com.br',
     },
   },
   nitro: {

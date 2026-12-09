@@ -1,0 +1,48 @@
+# Rentatec
+
+> Empresa brasileira de tecnologia corporativa sediada em Curitiba (PR), especializada no ecossistema X-ERP (gestão empresarial, automação de processos por Kanban e gestão fiscal com IA) e em serviços digitais B2B.
+
+## Produtos principais
+
+### X-ERP — Gestão Empresarial Integrada
+- URL: https://rentatec.com.br/x-erp
+- Público-alvo: Indústrias, usinagens, atacadistas e operações B2B com processos exigentes.
+- O que integra: 10 módulos em uma única base operacional e gerencial.
+- Módulos:
+  - Comercial (https://rentatec.com.br/x-erp/comercial): pedidos, faturamento, NF-e/NFS-e/CT-e, comissões, crédito e cobrança.
+  - Estoque (https://rentatec.com.br/x-erp/estoque): compras, portal de fornecedores, recebimentos, distribuição e inventário.
+  - Financeiro (https://rentatec.com.br/x-erp/financeiro): contas a pagar/receber, caixa, conciliação bancária e fluxo de caixa.
+  - Fisco-contábil (https://rentatec.com.br/x-erp/fisco-contabil): gestão fiscal, contabilidade, SPED, GNRE e patrimônio.
+  - Gestão de Pessoas (https://rentatec.com.br/x-erp/gestao-pessoas): folha de pagamento, ponto, verbas, benefícios e lotação.
+  - Informações Gerenciais (https://rentatec.com.br/x-erp/informacoes-gerenciais): DRE, DFC, índices empresariais e dashboards comparativos.
+  - Produção (https://rentatec.com.br/x-erp/producao): engenharia de produto, PCP, máquinas, manutenção, qualidade e calibração.
+  - Projetos (https://rentatec.com.br/x-erp/projetos): projetos simultâneos, documentos, assinaturas e relatórios.
+  - Relatórios (https://rentatec.com.br/x-erp/relatorios): totalizadores, comparativos por área e auditoria operacional.
+  - Vendas (https://rentatec.com.br/x-erp/vendas): promoções, fidelidade, campanhas e painel gerencial de vendas.
+
+### X-ERP Kanban — Processos, Aprovações e SLA
+- URL: https://rentatec.com.br/xerp-kanban
+- Função: Transforma demandas informais em fluxos rastreáveis com dono, etapas, alçadas de aprovação e controle de SLA.
+- Dados estruturados: formulários de entrada, prazos por etapa, alertas automáticos de atraso, lead time, carga por responsável e trilha completa de auditoria.
+- Aplicações comuns: contratos (jurídico/comercial), admissões e rotinas de RH, requisições de compras, prestação de contas financeira e atendimento interno.
+- Contratação: funciona integrado ao X-ERP ou conectado a outros sistemas da empresa.
+
+### X-ERP Notas — Captura, Auditoria e Automação Fiscal com IA
+- URL: https://rentatec.com.br/xerp-notas
+- Função: Captura automática na SEFAZ e prefeituras, leitura de PDFs por IA/OCR, conciliação com Ordem de Compra (OC), aprovação multiárea e integração ao ERP.
+- Documentos suportados: NF-e, CT-e, CT-OS, NFS-e, NF3e, NFeCom e faturas/boletos em PDF via IA/OCR.
+- Validações: monitoramento de vencimento de certificados digitais, divergências fiscais/tributárias, manifestação do destinatário e aprovação independente por Compras, Fiscal, Financeiro e Recebimento.
+- Planos: faixas por volume mensal de documentos (Básico até 1.000 docs/mês, Intermediário 1.001 a 5.000, Avançado 5.001 a 10.000 e Corporativo acima de 10.000), todos com proposta comercial sob consulta.
+
+## Serviços digitais
+
+- Integrações (https://rentatec.com.br/integracoes): conectividade via APIs, webhooks e sincronização entre ERPs, CRMs e plataformas.
+- Central de serviços digitais (https://rentatec.com.br/servico): diagnóstico, priorização, entrega e sustentação de sistemas B2B.
+- Software sob medida (https://rentatec.com.br/software-sob-medida): portais, sistemas administrativos e produtos digitais customizados.
+- Aplicativos mobile (https://rentatec.com.br/mobile): aplicativos corporativos para operação em campo, clientes e equipes.
+
+## Contato e Diagnóstico
+- Página de contato: https://rentatec.com.br/contact
+- E-mail: contato@rentatec.com.br
+- Telefone: (41) 3049-2811 | WhatsApp: (41) 98850-9971
+- Localização: Curitiba - PR, Brasil

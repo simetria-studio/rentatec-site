@@ -162,6 +162,37 @@
 <script setup>
 import { reactive, ref } from 'vue'
 
+const route = useRoute()
+const config = useRuntimeConfig()
+const siteUrl = (config.public.siteUrl || 'https://rentatec.com.br').replace(/\/$/, '')
+
+const interestMap = {
+  'x-erp': 'ERP e gestão operacional',
+  kanban: 'Kanban, BPMN e automação de processos',
+  processos: 'Kanban, BPMN e automação de processos',
+  notas: 'X-ERP Notas / fiscal',
+  integracoes: 'Integrações entre sistemas',
+  servicos: 'Software personalizado',
+  sustentacao: 'Software personalizado',
+  software: 'Software personalizado'
+}
+
+const rawInterest = typeof route.query.interesse === 'string' ? route.query.interesse.toLowerCase() : ''
+
+useSeoMeta({
+  title: 'Contato e Diagnóstico | Rentatec',
+  description: 'Agende um diagnóstico para X-ERP, X-ERP Kanban, X-ERP Notas ou serviços digitais sob medida com a equipe da Rentatec.',
+  robots: 'index, follow',
+  ogTitle: 'Contato e Diagnóstico | Rentatec',
+  ogDescription: 'Agende um diagnóstico operacional, de processos ou fiscal com a Rentatec.',
+  ogUrl: `${siteUrl}/contact`,
+  ogLocale: 'pt_BR'
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: `${siteUrl}/contact` }]
+})
+
 const leadFormKey = '5f47a51c-1533-4ce6-b0a4-e525f2598853'
 const leadsApiEndpoint = 'https://suporte.rentatec.com.br/api/leads/capture'
 const isSubmitting = ref(false)
@@ -172,7 +203,7 @@ const leadForm = reactive({
   email: '',
   phone: '',
   company_name: '',
-  interest: '',
+  interest: interestMap[rawInterest] || '',
   notes: ''
 })
 

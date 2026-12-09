@@ -1,1 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /blog-admin
 
+Sitemap: https://rentatec.com.br/sitemap.xml
