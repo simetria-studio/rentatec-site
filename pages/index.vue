@@ -1,11 +1,13 @@
 <template>
-  <div class="min-h-screen">
+  <div class="min-h-screen bg-white text-[#101b2d] antialiased">
     <NavBar />
-    <Hero />
-    <AboutUs />
-    <Services />
-    <Clients />
-    <Blog />
+    <main>
+      <Hero />
+      <Clients />
+      <AboutUs />
+      <Services />
+      <Blog />
+    </main>
     <Footer />
   </div>
 </template>
