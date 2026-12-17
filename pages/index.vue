@@ -32,6 +32,9 @@ useSeoMeta({
 })
 
 useHead({
+  meta: [
+    { name: 'business-profile-verification', content: 'xPUwaLxqyGxrQKLigDtj3-KJ9WdNk_eLKOhEYB8_0h4' }
+  ],
   link: [{ rel: 'canonical', href: `${siteUrl}/` }],
   script: [
     {
